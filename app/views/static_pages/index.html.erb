@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Static Pages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    nav ul { list-style: none; padding: 0; display: flex; gap: 15px; }
+    nav ul li a { text-decoration: none; color: blue; cursor: pointer; }
+    nav ul li a:hover { text-decoration: underline; }
+    #content { margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('about')">About</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div id="content">
+    <%= render 'home' %> <!-- Página inicial -->
+  </div>
+
+  <script>
+    function showPage(page) {
+      const content = {
+        home: "<%= j render('home') %>",
+        about: "<%= j render('about') %>",
+        contact: "<%= j render('contact') %>"
+      };
+      document.getElementById('content').innerHTML = content[page];
+    }
+  </script>
+
+</body>
+</html>
